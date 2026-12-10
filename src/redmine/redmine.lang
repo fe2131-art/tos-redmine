@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Redmine TOS 7 Docker application.
+# File name MUST be: redmine.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine 是运行在您的 TerraMaster NAS 单个容器中的项目管理工具（问题跟踪、甘特图、Wiki 和工时记录），带 Web 界面，基于官方 redmine Docker Hub 容器镜像打包（GPL-2.0-or-later）。它在应用数据文件夹中使用内嵌 SQLite 数据库和上传文件，无需外部数据库；SQLite 适合个人或小团队使用。未打包任何固定凭据：首次启动时会生成随机管理员密码，并保存为数据文件夹 db 目录中的 initial-admin-password.txt；请以 admin 登录，系统会要求您更改密码。默认配置数据在首次启动时以英文加载。它通过未加密的明文 HTTP 提供服务：请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 234 MB。"
+
+[zh-hk]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine 是運行在您的 TerraMaster NAS 單個容器中的專案管理工具（問題追蹤、甘特圖、Wiki 和工時記錄），帶 Web 介面，基於官方 redmine Docker Hub 容器映像打包（GPL-2.0-or-later）。它在應用程式資料夾中使用內嵌 SQLite 資料庫和上傳檔案，無需外部資料庫；SQLite 適合個人或小團隊使用。未打包任何固定憑據：首次啟動時會產生隨機管理員密碼，並儲存為資料夾 db 目錄中的 initial-admin-password.txt；請以 admin 登入，系統會要求您更改密碼。預設配置資料在首次啟動時以英文載入。它透過未加密的明文 HTTP 提供服務：請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 234 MB。"
+
+[en-us]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine is a project management tool (issue tracking, Gantt charts, wiki and time tracking) with a web interface, all in a single container on your TerraMaster NAS, packaged from the official redmine Docker Hub container image (GPL-2.0-or-later). It uses an embedded SQLite database and uploaded files in the app data folder, so no external database is needed; SQLite suits personal or small-team use. No fixed credential is packaged: on first start a random admin password is generated and saved as initial-admin-password.txt in the db directory of the data folder; log in as admin with it and you will be asked to change it. Default configuration data is loaded in English on first start. It serves plain HTTP without encryption: use it only on a trusted LAN and never expose it to the internet. First download about 234 MB."
+
+[ko-kr]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine은 TerraMaster NAS의 단일 컨테이너에서 실행되는 프로젝트 관리 도구(이슈 추적, 간트 차트, 위키, 시간 추적)로 웹 인터페이스를 갖추고 있으며, 공식 redmine Docker Hub 컨테이너 이미지(GPL-2.0-or-later)로 패키징되었습니다. 앱 데이터 폴더에 내장 SQLite 데이터베이스와 업로드 파일을 사용하므로 외부 데이터베이스가 필요 없습니다. SQLite는 개인 또는 소규모 팀 사용에 적합합니다. 고정 자격 증명은 패키징되어 있지 않습니다. 첫 시작 시 무작위 관리자 비밀번호가 생성되어 데이터 폴더의 db 디렉터리에 initial-admin-password.txt로 저장됩니다. admin으로 로그인하면 비밀번호 변경을 요청받습니다. 기본 구성 데이터는 첫 시작 시 영어로 로드됩니다. 암호화되지 않은 평문 HTTP로 제공되므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드 약 234 MB."
+
+[ja-jp]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine は、TerraMaster NAS 上の単一コンテナで動作するプロジェクト管理ツール（課題追跡、ガントチャート、Wiki、工数管理）で Web インターフェースを備え、公式 redmine Docker Hub コンテナイメージ（GPL-2.0-or-later）からパッケージ化されています。アプリデータフォルダ内の組み込み SQLite データベースとアップロードファイルを使うため外部データベースは不要です。SQLite は個人または小規模チームの利用に適しています。固定の認証情報は同梱されていません。初回起動時にランダムな管理者パスワードが生成され、データフォルダの db ディレクトリに initial-admin-password.txt として保存されます。admin でログインするとパスワード変更を求められます。デフォルト設定データは初回起動時に英語で読み込まれます。暗号化されていない平文 HTTP で提供されるため、信頼できる LAN でのみ使用し、インターネットには決して公開しないでください。初回ダウンロード約 234 MB。"
+
+[de-de]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine ist eine Projektverwaltung (Ticketverfolgung, Gantt-Diagramme, Wiki und Zeiterfassung) mit Weboberfläche in einem einzigen Container auf Ihrem TerraMaster NAS, paketiert aus dem offiziellen redmine-Docker-Hub-Container-Image (GPL-2.0-or-later). Sie nutzt eine eingebettete SQLite-Datenbank und hochgeladene Dateien im App-Datenordner, sodass keine externe Datenbank nötig ist; SQLite eignet sich für persönliche oder kleine Teams. Es sind keine festen Zugangsdaten paketiert: Beim ersten Start wird ein zufälliges Admin-Passwort erzeugt und als initial-admin-password.txt im db-Verzeichnis des Datenordners gespeichert; melden Sie sich damit als admin an, dann werden Sie aufgefordert, es zu ändern. Die Standardkonfigurationsdaten werden beim ersten Start auf Englisch geladen. Der Dienst läuft über unverschlüsseltes HTTP: nur in einem vertrauenswürdigen LAN verwenden und niemals ins Internet exponieren. Erster Download ca. 234 MB."
+
+[fr-fr]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine est un outil de gestion de projets (suivi de tickets, diagrammes de Gantt, wiki et suivi du temps) avec interface web, dans un seul conteneur sur votre NAS TerraMaster, empaqueté à partir de l'image de conteneur officielle redmine de Docker Hub (GPL-2.0-or-later). Il utilise une base SQLite intégrée et les fichiers téléversés dans le dossier de données de l'application, donc aucune base externe n'est requise ; SQLite convient à un usage personnel ou en petite équipe. Aucun identifiant fixe n'est fourni : au premier démarrage, un mot de passe administrateur aléatoire est généré et enregistré sous le nom initial-admin-password.txt dans le répertoire db du dossier de données ; connectez-vous en tant qu'admin avec ce mot de passe et il vous sera demandé de le changer. Les données de configuration par défaut sont chargées en anglais au premier démarrage. Le service est en HTTP simple sans chiffrement : à utiliser uniquement sur un LAN de confiance et ne jamais l'exposer à internet. Premier téléchargement environ 234 Mo."
+
+[it-it]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine è uno strumento di gestione progetti (tracciamento delle attività, diagrammi di Gantt, wiki e registrazione del tempo) con interfaccia web, in un singolo container sul tuo NAS TerraMaster, pacchettizzato dall'immagine container ufficiale redmine di Docker Hub (GPL-2.0-or-later). Usa un database SQLite incorporato e i file caricati nella cartella dati dell'app, quindi non serve un database esterno; SQLite è adatto a uso personale o di piccoli team. Nessuna credenziale fissa è inclusa: al primo avvio viene generata una password amministratore casuale e salvata come initial-admin-password.txt nella directory db della cartella dati; accedi come admin con quella password e ti verrà chiesto di cambiarla. I dati di configurazione predefiniti vengono caricati in inglese al primo avvio. Il servizio è in HTTP semplice senza cifratura: usalo solo su una LAN fidata e non esporlo mai a internet. Primo download circa 234 MB."
+
+[es-es]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine es una herramienta de gestión de proyectos (seguimiento de incidencias, diagramas de Gantt, wiki y registro de tiempo) con interfaz web, en un único contenedor en su NAS TerraMaster, empaquetada desde la imagen de contenedor oficial redmine de Docker Hub (GPL-2.0-or-later). Usa una base de datos SQLite integrada y los archivos subidos en la carpeta de datos de la aplicación, así que no se necesita una base externa; SQLite es adecuado para uso personal o de equipos pequeños. No se incluye ninguna credencial fija: en el primer inicio se genera una contraseña de administrador aleatoria y se guarda como initial-admin-password.txt en el directorio db de la carpeta de datos; inicie sesión como admin con ella y se le pedirá cambiarla. Los datos de configuración predeterminados se cargan en inglés en el primer inicio. El servicio es HTTP simple sin cifrado: úselo solo en una LAN de confianza y nunca lo exponga a internet. Primera descarga de unos 234 MB."
+
+[hu-hu]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "A Redmine projektkezelő eszköz (feladatkezelés, Gantt-diagramok, wiki és időnyilvántartás) webes felülettel, egyetlen konténerben a TerraMaster NAS-án, a hivatalos redmine Docker Hub konténerképből csomagolva (GPL-2.0-or-later). Beágyazott SQLite adatbázist és feltöltött fájlokat használ az alkalmazás adatkönyvtárában, így külső adatbázis nem szükséges; az SQLite személyes vagy kis csapatos használatra alkalmas. Nincs csomagolt rögzített hitelesítő adat: az első indításkor véletlen adminisztrátori jelszó készül, és initial-admin-password.txt néven mentődik az adatkönyvtár db mappájába; jelentkezzen be adminként ezzel, és a rendszer a jelszó megváltoztatását kéri. Az alapértelmezett konfigurációs adatok az első indításkor angolul töltődnek be. A szolgáltatás titkosítatlan HTTP-n keresztül érhető el: csak megbízható LAN-on használja, és soha ne tegye ki az internetnek. Első letöltés kb. 234 MB."
+
+[pl-pl]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine to narzędzie do zarządzania projektami (śledzenie zgłoszeń, wykresy Gantta, wiki i ewidencja czasu) z interfejsem webowym, w jednym kontenerze na Twoim NAS TerraMaster, spakowane z oficjalnego obrazu kontenera redmine z Docker Hub (GPL-2.0-or-later). Używa wbudowanej bazy SQLite i przesłanych plików w folderze danych aplikacji, więc zewnętrzna baza danych nie jest potrzebna; SQLite nadaje się do użytku osobistego lub małych zespołów. Żadne stałe dane logowania nie są dołączone: przy pierwszym uruchomieniu generowane jest losowe hasło administratora i zapisywane jako initial-admin-password.txt w katalogu db folderu danych; zaloguj się jako admin tym hasłem, a zostaniesz poproszony o jego zmianę. Domyślne dane konfiguracyjne są ładowane po angielsku przy pierwszym uruchomieniu. Usługa działa przez niezaszyfrowany HTTP: używaj jej tylko w zaufanej sieci LAN i nigdy nie wystawiaj do internetu. Pierwsze pobranie około 234 MB."
+
+[tr-tr]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan, web arayüzüne sahip bir proje yönetimi aracıdır (iş takibi, Gantt grafikleri, wiki ve zaman takibi) ve resmi redmine Docker Hub kapsayıcı görüntüsünden paketlenmiştir (GPL-2.0-or-later). Uygulama veri klasöründe gömülü bir SQLite veritabanı ve yüklenen dosyaları kullanır, bu nedenle harici bir veritabanına gerek yoktur; SQLite kişisel veya küçük ekip kullanımı için uygundur. Sabit bir kimlik bilgisi paketlenmemiştir: ilk başlatmada rastgele bir yönetici parolası oluşturulur ve veri klasörünün db dizinine initial-admin-password.txt olarak kaydedilir; bu parolayla admin olarak giriş yapın, değiştirmeniz istenecektir. Varsayılan yapılandırma verileri ilk başlatmada İngilizce olarak yüklenir. Hizmet şifresiz düz HTTP üzerinden sunulur: yalnızca güvenilir bir LAN'da kullanın ve asla internete açmayın. İlk indirme yaklaşık 234 MB."
+
+[ru-ru]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine — инструмент управления проектами (отслеживание задач, диаграммы Ганта, вики и учёт времени) с веб-интерфейсом в одном контейнере на вашем NAS TerraMaster, упакованный из официального образа контейнера redmine с Docker Hub (GPL-2.0-or-later). Он использует встроенную базу данных SQLite и загруженные файлы в папке данных приложения, поэтому внешняя база данных не нужна; SQLite подходит для личного использования или небольших команд. Фиксированные учётные данные не упакованы: при первом запуске генерируется случайный пароль администратора и сохраняется как initial-admin-password.txt в каталоге db папки данных; войдите как admin с этим паролем, и вам будет предложено его сменить. Данные конфигурации по умолчанию загружаются на английском языке при первом запуске. Служба работает по незашифрованному HTTP: используйте её только в доверенной локальной сети и никогда не открывайте в интернет. Первая загрузка около 234 МБ."
+
+[pt-pt]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "O Redmine é uma ferramenta de gestão de projetos (acompanhamento de tarefas, gráficos de Gantt, wiki e registo de tempo) com interface web, num único contentor no seu NAS TerraMaster, empacotada a partir da imagem de contentor oficial redmine do Docker Hub (GPL-2.0-or-later). Utiliza uma base de dados SQLite incorporada e ficheiros carregados na pasta de dados da aplicação, pelo que não é necessária uma base de dados externa; o SQLite é adequado para uso pessoal ou de pequenas equipas. Nenhuma credencial fixa está incluída: no primeiro arranque é gerada uma palavra-passe de administrador aleatória e guardada como initial-admin-password.txt no diretório db da pasta de dados; inicie sessão como admin com ela e ser-lhe-á pedido que a altere. Os dados de configuração predefinidos são carregados em inglês no primeiro arranque. O serviço é HTTP simples sem encriptação: utilize-o apenas numa LAN de confiança e nunca o exponha à internet. Primeira transferência de cerca de 234 MB."
+
+[cs-cz]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine je nástroj pro řízení projektů (sledování úkolů, Ganttovy diagramy, wiki a evidence času) s webovým rozhraním v jediném kontejneru na vašem NAS TerraMaster, zabalený z oficiálního kontejnerového obrazu redmine z Docker Hub (GPL-2.0-or-later). Používá vestavěnou databázi SQLite a nahrané soubory ve složce dat aplikace, takže externí databáze není potřeba; SQLite je vhodná pro osobní použití nebo malé týmy. Žádné pevné přihlašovací údaje nejsou zabaleny: při prvním spuštění se vygeneruje náhodné heslo správce a uloží se jako initial-admin-password.txt do adresáře db ve složce dat; přihlaste se jako admin tímto heslem a budete vyzváni k jeho změně. Výchozí konfigurační data se při prvním spuštění načtou v angličtině. Služba běží přes nešifrované HTTP: používejte ji pouze v důvěryhodné síti LAN a nikdy ji nevystavujte internetu. První stažení asi 234 MB."
+
+[da-dk]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine er et projektstyringsværktøj (opgavesporing, Gantt-diagrammer, wiki og tidsregistrering) med webgrænseflade i én container på din TerraMaster NAS, pakket fra det officielle redmine Docker Hub-containerimage (GPL-2.0-or-later). Det bruger en indlejret SQLite-database og uploadede filer i appens datamappe, så der er ikke brug for en ekstern database; SQLite egner sig til personlig brug eller små teams. Der er ingen faste loginoplysninger pakket: ved første start genereres en tilfældig administratoradgangskode og gemmes som initial-admin-password.txt i db-mappen i datamappen; log ind som admin med den, og du bliver bedt om at ændre den. Standardkonfigurationsdata indlæses på engelsk ved første start. Tjenesten kører over ukrypteret HTTP: brug den kun på et betroet LAN, og eksponér den aldrig til internettet. Første download ca. 234 MB."
+
+[nl-nl]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine is een projectbeheertool (ticketopvolging, Gantt-grafieken, wiki en tijdregistratie) met webinterface in één container op uw TerraMaster NAS, verpakt vanuit de officiële redmine Docker Hub-containerimage (GPL-2.0-or-later). Het gebruikt een ingebedde SQLite-database en geüploade bestanden in de gegevensmap van de app, dus er is geen externe database nodig; SQLite is geschikt voor persoonlijk gebruik of kleine teams. Er zijn geen vaste inloggegevens verpakt: bij de eerste start wordt een willekeurig beheerderswachtwoord gegenereerd en opgeslagen als initial-admin-password.txt in de db-map van de gegevensmap; log daarmee in als admin en u wordt gevraagd het te wijzigen. Standaardconfiguratiegegevens worden bij de eerste start in het Engels geladen. De service draait via onversleuteld HTTP: gebruik deze alleen op een vertrouwd LAN en stel deze nooit bloot aan internet. Eerste download ongeveer 234 MB."
+
+[nb-no]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine er et prosjektstyringsverktøy (sakssporing, Gantt-diagrammer, wiki og tidsregistrering) med webgrensesnitt i én container på din TerraMaster NAS, pakket fra det offisielle redmine Docker Hub-containerbildet (GPL-2.0-or-later). Det bruker en innebygd SQLite-database og opplastede filer i appens datamappe, så ingen ekstern database er nødvendig; SQLite passer for personlig bruk eller små team. Ingen faste påloggingsopplysninger er pakket: ved første oppstart genereres et tilfeldig administratorpassord og lagres som initial-admin-password.txt i db-mappen i datamappen; logg inn som admin med det, og du blir bedt om å endre det. Standard konfigurasjonsdata lastes på engelsk ved første oppstart. Tjenesten kjører over ukryptert HTTP: bruk den kun på et pålitelig LAN og eksponer den aldri mot internett. Første nedlasting ca. 234 MB."
+
+[sv-se]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine är ett projektledningsverktyg (ärendehantering, Gantt-diagram, wiki och tidsregistrering) med webbgränssnitt i en enda container på din TerraMaster NAS, paketerat från den officiella redmine Docker Hub-containerbilden (GPL-2.0-or-later). Det använder en inbäddad SQLite-databas och uppladdade filer i appens datamapp, så ingen extern databas behövs; SQLite passar för personlig användning eller små team. Inga fasta inloggningsuppgifter är paketerade: vid första start genereras ett slumpmässigt administratörslösenord och sparas som initial-admin-password.txt i db-katalogen i datamappen; logga in som admin med det och du ombeds att ändra det. Standardkonfigurationsdata laddas på engelska vid första start. Tjänsten körs över okrypterad HTTP: använd den endast på ett betrott LAN och exponera den aldrig mot internet. Första nedladdning cirka 234 MB."
+
+[el-gr]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Το Redmine είναι εργαλείο διαχείρισης έργων (παρακολούθηση θεμάτων, διαγράμματα Gantt, wiki και καταγραφή χρόνου) με διεπαφή ιστού, σε ένα μόνο κοντέινερ στο TerraMaster NAS σας, συσκευασμένο από την επίσημη εικόνα κοντέινερ redmine του Docker Hub (GPL-2.0-or-later). Χρησιμοποιεί ενσωματωμένη βάση δεδομένων SQLite και μεταφορτωμένα αρχεία στον φάκελο δεδομένων της εφαρμογής, οπότε δεν χρειάζεται εξωτερική βάση δεδομένων· το SQLite είναι κατάλληλο για προσωπική χρήση ή μικρές ομάδες. Δεν συσκευάζεται κανένα σταθερό διαπιστευτήριο: στην πρώτη εκκίνηση δημιουργείται τυχαίος κωδικός διαχειριστή και αποθηκεύεται ως initial-admin-password.txt στον κατάλογο db του φακέλου δεδομένων· συνδεθείτε ως admin με αυτόν και θα σας ζητηθεί να τον αλλάξετε. Τα προεπιλεγμένα δεδομένα διαμόρφωσης φορτώνονται στα αγγλικά στην πρώτη εκκίνηση. Η υπηρεσία λειτουργεί μέσω μη κρυπτογραφημένου HTTP: χρησιμοποιήστε την μόνο σε αξιόπιστο LAN και μην την εκθέτετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 234 MB."
+
+[ro-ro]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine este un instrument de gestionare a proiectelor (urmărirea sarcinilor, diagrame Gantt, wiki și înregistrarea timpului) cu interfață web, într-un singur container pe NAS-ul dvs. TerraMaster, împachetat din imaginea oficială de container redmine de pe Docker Hub (GPL-2.0-or-later). Folosește o bază de date SQLite încorporată și fișiere încărcate în folderul de date al aplicației, deci nu este necesară o bază de date externă; SQLite este potrivit pentru uz personal sau echipe mici. Nicio credențială fixă nu este împachetată: la prima pornire se generează o parolă de administrator aleatorie și se salvează ca initial-admin-password.txt în directorul db al folderului de date; autentificați-vă ca admin cu ea și vi se va cere să o schimbați. Datele de configurare implicite sunt încărcate în engleză la prima pornire. Serviciul rulează prin HTTP necriptat: folosiți-l numai într-o rețea LAN de încredere și nu îl expuneți niciodată la internet. Prima descărcare de aproximativ 234 MB."
+
+[th-th]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine คือเครื่องมือจัดการโครงการ (การติดตามงาน แผนภูมิแกนต์ วิกิ และการบันทึกเวลา) ที่มีอินเทอร์เฟซเว็บ ในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ แพ็กเกจจากอิมเมจคอนเทนเนอร์ redmine อย่างเป็นทางการบน Docker Hub (GPL-2.0-or-later) ใช้ฐานข้อมูล SQLite ในตัวและไฟล์ที่อัปโหลดในโฟลเดอร์ข้อมูลของแอป จึงไม่ต้องใช้ฐานข้อมูลภายนอก SQLite เหมาะกับการใช้งานส่วนบุคคลหรือทีมขนาดเล็ก ไม่มีข้อมูลประจำตัวแบบคงที่รวมอยู่: เมื่อเริ่มครั้งแรก รหัสผ่านผู้ดูแลระบบแบบสุ่มจะถูกสร้างและบันทึกเป็น initial-admin-password.txt ในไดเรกทอรี db ของโฟลเดอร์ข้อมูล เข้าสู่ระบบในฐานะ admin ด้วยรหัสผ่านนั้น แล้วระบบจะขอให้คุณเปลี่ยน ข้อมูลการกำหนดค่าเริ่มต้นจะโหลดเป็นภาษาอังกฤษเมื่อเริ่มครั้งแรก บริการนี้ใช้ HTTP ธรรมดาโดยไม่มีการเข้ารหัส: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น และอย่าเปิดเผยสู่อินเทอร์เน็ต ดาวน์โหลดครั้งแรกประมาณ 234 MB"
+
+[vi-vn]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine là công cụ quản lý dự án (theo dõi công việc, biểu đồ Gantt, wiki và ghi thời gian) với giao diện web, trong một vùng chứa duy nhất trên NAS TerraMaster của bạn, được đóng gói từ hình ảnh vùng chứa redmine chính thức trên Docker Hub (GPL-2.0-or-later). Nó sử dụng cơ sở dữ liệu SQLite nhúng và các tệp đã tải lên trong thư mục dữ liệu của ứng dụng, vì vậy không cần cơ sở dữ liệu bên ngoài; SQLite phù hợp cho cá nhân hoặc nhóm nhỏ. Không có thông tin đăng nhập cố định nào được đóng gói: khi khởi động lần đầu, mật khẩu quản trị ngẫu nhiên được tạo và lưu thành initial-admin-password.txt trong thư mục db của thư mục dữ liệu; hãy đăng nhập với tên admin bằng mật khẩu đó và bạn sẽ được yêu cầu đổi mật khẩu. Dữ liệu cấu hình mặc định được tải bằng tiếng Anh khi khởi động lần đầu. Dịch vụ chạy qua HTTP thuần không mã hóa: chỉ sử dụng trong LAN đáng tin cậy và không bao giờ đưa ra internet. Lần tải đầu tiên khoảng 234 MB."
+
+[id-id]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine adalah alat manajemen proyek (pelacakan isu, diagram Gantt, wiki, dan pencatatan waktu) dengan antarmuka web, dalam satu kontainer di NAS TerraMaster Anda, dikemas dari image kontainer redmine resmi di Docker Hub (GPL-2.0-or-later). Alat ini menggunakan basis data SQLite tertanam dan berkas yang diunggah di folder data aplikasi, sehingga tidak memerlukan basis data eksternal; SQLite cocok untuk penggunaan pribadi atau tim kecil. Tidak ada kredensial tetap yang dikemas: pada start pertama, kata sandi admin acak dibuat dan disimpan sebagai initial-admin-password.txt di direktori db folder data; masuk sebagai admin dengan kata sandi itu dan Anda akan diminta mengubahnya. Data konfigurasi bawaan dimuat dalam bahasa Inggris pada start pertama. Layanan ini berjalan melalui HTTP biasa tanpa enkripsi: gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 234 MB."
+
+[ar-sa]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine أداة لإدارة المشاريع (تتبع المهام ومخططات جانت والويكي وتسجيل الوقت) بواجهة ويب، في حاوية واحدة على جهاز TerraMaster NAS الخاص بك، مُجمّعة من صورة حاوية redmine الرسمية على Docker Hub (GPL-2.0-or-later). تستخدم قاعدة بيانات SQLite مدمجة وملفات مرفوعة في مجلد بيانات التطبيق، فلا حاجة إلى قاعدة بيانات خارجية؛ وSQLite مناسبة للاستخدام الشخصي أو الفرق الصغيرة. لا توجد بيانات اعتماد ثابتة مُجمّعة: عند أول تشغيل تُنشأ كلمة مرور مسؤول عشوائية وتُحفظ باسم initial-admin-password.txt في دليل db داخل مجلد البيانات؛ سجّل الدخول باسم admin بها وسيُطلب منك تغييرها. تُحمّل بيانات الإعدادات الافتراضية باللغة الإنجليزية عند أول تشغيل. تعمل الخدمة عبر HTTP عادي دون تشفير: استخدمها فقط على شبكة محلية موثوقة ولا تعرّضها للإنترنت أبدًا. التنزيل الأول نحو 234 ميغابايت."
+
+[he-il]
+name = "Redmine"
+auth = "__PUBLISHER__"
+descript = "Redmine הוא כלי לניהול פרויקטים (מעקב אחר משימות, תרשימי גאנט, ויקי ורישום זמן) עם ממשק אינטרנט, במכל יחיד ב-TerraMaster NAS שלכם, ארוז מתמונת המכל הרשמית redmine ב-Docker Hub (GPL-2.0-or-later). הוא משתמש במסד נתונים SQLite מובנה ובקבצים שהועלו בתיקיית הנתונים של האפליקציה, כך שאין צורך במסד נתונים חיצוני; SQLite מתאים לשימוש אישי או לצוותים קטנים. לא ארוזים פרטי התחברות קבועים: בהפעלה הראשונה נוצרת סיסמת מנהל אקראית ונשמרת בשם initial-admin-password.txt בספריית db שבתיקיית הנתונים; התחברו כ-admin באמצעותה ותתבקשו לשנות אותה. נתוני התצורה המוגדרים כברירת מחדל נטענים באנגלית בהפעלה הראשונה. השירות פועל ב-HTTP רגיל ללא הצפנה: השתמשו בו רק ברשת מקומית מהימנה ולעולם אל תחשפו אותו לאינטרנט. הורדה ראשונה כ-234 MB."

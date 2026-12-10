@@ -1,0 +1,128 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Redmine image (redmine on Docker Hub,
+    # a Docker Official Image), version-pinned to
+    # the 7.0.4-alpine tag for amd64 and arm64
+    # (verified from the registry index), not
+    # latest. A project management tool (issues,
+    # Gantt charts, wiki, time tracking) in one
+    # container. No REDMINE_DB_* variables are set,
+    # so the image entrypoint uses its documented
+    # SQLite fallback ("Using sqlite3 as fallback")
+    # and writes config/database.yml itself; no
+    # external database is needed. SQLite suits
+    # personal or small-team use; it is not the
+    # setup for many simultaneous users. The
+    # entrypoint drops from root to the image's
+    # redmine user (uid 999) with gosu before
+    # running the server.
+    image: redmine:7.0.4-alpine
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder holds the SQLite
+      # database and the generated secret files
+      # (db/, mounted at the image's sqlite
+      # directory, where the entrypoint's fallback
+      # puts redmine.db) and uploaded attachments
+      # (files/, mounted at /usr/src/redmine/files,
+      # the volume the image declares). Mounting
+      # the TOS data folder keeps the projects
+      # across restarts and upgrades; back it up
+      # with the rest of the NAS data. Empty
+      # folders are safe: first start migrates the
+      # database and seeds it (verified live). The
+      # secret files live in db/, not files/,
+      # because the entrypoint normalises files/
+      # permissions to 755/644 on every start.
+      - /Volume1/DockerAppData/__APP_ID__/data/db:/usr/src/redmine/sqlite
+      - /Volume1/DockerAppData/__APP_ID__/data/files:/usr/src/redmine/files
+    # Web UI port only (3000 inside the container),
+    # the only port the image exposes.
+    ports:
+      - "18199:3000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # No REDMINE_DB_* / REDMINE_SECRET_KEY_BASE
+      # here: the database settings are the
+      # entrypoint's SQLite fallback (above) and
+      # the secret key base is generated per
+      # installation by the entrypoint wrapper
+      # below. Mail sending is not configured, so
+      # email notifications and password reset by
+      # email do not work out of the box.
+    # Upstream Redmine seeds a known initial
+    # administrator (admin/admin) and Rails needs
+    # a secret key base, so shipping either fixed
+    # value would ship a known secret. This
+    # entrypoint wrapper instead generates both
+    # at random: the secret key base on first
+    # start, saved as .secret_key_base in the TOS
+    # data folder (db/, mode 600) and exported as
+    # REDMINE_SECRET_KEY_BASE on every start; and,
+    # on first start only (until the
+    # .admin_password_set marker exists), after
+    # migrating the database it generates a random
+    # admin password, saves it as
+    # initial-admin-password.txt in db/ (mode 600),
+    # sets it on the admin account with a forced
+    # password change at first login, and loads
+    # Redmine's default configuration data in
+    # English. No credential is packaged. Log in
+    # as admin with the generated password from
+    # that file and change it when asked (see the
+    # .lang, disclosed in all 26 languages). Keep
+    # both files private and backed up with the
+    # database. Deleting the marker and restarting
+    # re-runs the first-start seeding with a fresh
+    # generated password, which is also the
+    # recovery path if the admin password is lost.
+    # Then it execs the image's own entrypoint and
+    # server command unchanged.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /usr/src/redmine/sqlite /usr/src/redmine/files
+        if [ ! -s /usr/src/redmine/sqlite/.secret_key_base ]; then
+          head -c 64 /dev/urandom | od -An -tx1 | tr -d ' \n' > /usr/src/redmine/sqlite/.secret_key_base
+          chmod 600 /usr/src/redmine/sqlite/.secret_key_base
+        fi
+        REDMINE_SECRET_KEY_BASE="$(cat /usr/src/redmine/sqlite/.secret_key_base)"
+        export REDMINE_SECRET_KEY_BASE
+        if [ ! -f /usr/src/redmine/sqlite/.admin_password_set ]; then
+          /docker-entrypoint.sh rake db:migrate
+          PW="$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          printf '%s\n' "$PW" > /usr/src/redmine/sqlite/initial-admin-password.txt
+          chmod 600 /usr/src/redmine/sqlite/initial-admin-password.txt
+          INITIAL_ADMIN_PASSWORD="$PW" /docker-entrypoint.sh rails runner 'u = User.find_by!(login: "admin"); u.password = ENV.fetch("INITIAL_ADMIN_PASSWORD"); u.password_confirmation = ENV.fetch("INITIAL_ADMIN_PASSWORD"); u.must_change_passwd = true; u.save!'
+          REDMINE_LANG=en /docker-entrypoint.sh rake redmine:load_default_data
+          touch /usr/src/redmine/sqlite/.admin_password_set
+        fi
+        exec /docker-entrypoint.sh rails server -b 0.0.0.0
+    # The connection is plain HTTP without
+    # encryption, so use it only on a trusted LAN
+    # and never expose it to the internet (see
+    # the .lang, disclosed in all 26 languages).
+    healthcheck:
+      # HTTP probe of / over wget (present in the
+      # image; curl is not). / serves the welcome
+      # page once Redmine is up. Proxy variables
+      # are unset first so the probe always goes
+      # directly to loopback even if the host
+      # environment defines a proxy. Verified live:
+      # exit 0 against the running server, exit 1
+      # against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+
+x-app-meta:
+  web:
+    port: 18199
+    protocol: http
