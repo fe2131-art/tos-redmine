@@ -21,22 +21,30 @@ services:
     image: redmine:7.0.4-alpine
     container_name: __APP_ID__
     restart: unless-stopped
+    # V1 fix 2026-12-14: the image entrypoint drops
+    # from root to the redmine user (uid 999) with
+    # gosu before running the server; made explicit
+    # here. The TOS installer chowns the data folders
+    # to this user. Boot check must confirm the
+    # entrypoint tolerates running unprivileged
+    # (chown/gosu steps).
+    user: "redmine"
+    # The TOS data folder holds the SQLite
+    # database and the generated secret files
+    # (db/, mounted at the image's sqlite
+    # directory, where the entrypoint's fallback
+    # puts redmine.db) and uploaded attachments
+    # (files/, mounted at /usr/src/redmine/files,
+    # the volume the image declares). Mounting
+    # the TOS data folder keeps the projects
+    # across restarts and upgrades; back it up
+    # with the rest of the NAS data. Empty
+    # folders are safe: first start migrates the
+    # database and seeds it (verified live). The
+    # secret files live in db/, not files/,
+    # because the entrypoint normalises files/
+    # permissions to 755/644 on every start.
     volumes:
-      # The TOS data folder holds the SQLite
-      # database and the generated secret files
-      # (db/, mounted at the image's sqlite
-      # directory, where the entrypoint's fallback
-      # puts redmine.db) and uploaded attachments
-      # (files/, mounted at /usr/src/redmine/files,
-      # the volume the image declares). Mounting
-      # the TOS data folder keeps the projects
-      # across restarts and upgrades; back it up
-      # with the rest of the NAS data. Empty
-      # folders are safe: first start migrates the
-      # database and seeds it (verified live). The
-      # secret files live in db/, not files/,
-      # because the entrypoint normalises files/
-      # permissions to 755/644 on every start.
       - /Volume1/DockerAppData/__APP_ID__/data/db:/usr/src/redmine/sqlite
       - /Volume1/DockerAppData/__APP_ID__/data/files:/usr/src/redmine/files
     # Web UI port only (3000 inside the container),
